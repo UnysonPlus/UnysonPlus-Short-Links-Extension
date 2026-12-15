@@ -74,6 +74,19 @@
 		$form.on('change', 'input[name="status"]', syncStatus);
 		syncStatus();
 
+		// The destination is a textarea so a long URL shows in full, but it is still one
+		// line: line breaks in a pasted URL are dropped and Enter saves, as in an input.
+		$form.on('input', '#fw-sl-target', function () {
+			if (/[\r\n]/.test(this.value)) {
+				this.value = this.value.replace(/\s*[\r\n]+\s*/g, '');
+			}
+		}).on('keydown', '#fw-sl-target', function (e) {
+			if (e.key === 'Enter' && !e.originalEvent.isComposing) {
+				e.preventDefault();
+				$form.find('[type="submit"]').first().trigger('click');
+			}
+		});
+
 		// Slug: Generate + debounced availability check.
 		var $slug = $form.find('#fw-sl-slug'),
 			$status = $form.find('.fw-sl-slug__status'),

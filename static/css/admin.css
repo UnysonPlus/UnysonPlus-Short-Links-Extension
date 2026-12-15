@@ -47,6 +47,9 @@
 }
 .fw-sl-hero__url { font-size: 15px; background: none; padding: 0; margin-right: 6px; word-break: break-all; }
 
+/* Grows with a long URL, so all of it shows. */
+.fw-ext-short-links #fw-sl-target { field-sizing: content; min-height: 82px; max-height: 260px; }
+
 .fw-sl-slug { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .fw-sl-slug__base { color: #50575e; font-family: Consolas, Monaco, monospace; font-size: 13px; }
 .fw-sl-slug__status.is-ok { color: #00a32a; }

@@ -369,7 +369,8 @@ class FW_Short_Links_Admin_Page {
 	private function handle_save() {
 		$id    = isset( $_POST['id'] ) ? (int) $_POST['id'] : 0;
 		$input = array(
-			'target_url'       => isset( $_POST['target_url'] ) ? wp_unslash( $_POST['target_url'] ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated by the service
+			// The field is a textarea so a long URL shows in full; a URL has no line breaks, so a pasted one is dropped.
+			'target_url'       => isset( $_POST['target_url'] ) ? preg_replace( '/\s*[\r\n]+\s*/', '', trim( wp_unslash( (string) $_POST['target_url'] ) ) ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated by the service
 			'slug'             => isset( $_POST['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['slug'] ) ) : '',
 			'title'            => isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '',
 			'notes'            => isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '',
@@ -689,8 +690,8 @@ class FW_Short_Links_Admin_Page {
 				<tr>
 					<th scope="row"><label for="fw-sl-target"><?php esc_html_e( 'Destination URL', 'fw' ); ?></label></th>
 					<td>
-						<input type="url" id="fw-sl-target" name="target_url" class="large-text code" required
-							   placeholder="https://" value="<?php echo esc_attr( $v['target_url'] ); ?>" />
+						<textarea id="fw-sl-target" name="target_url" class="large-text code" rows="3" required inputmode="url"
+								  spellcheck="false" autocapitalize="off" placeholder="https://"><?php echo esc_textarea( $v['target_url'] ); ?></textarea>
 						<p class="description"><?php esc_html_e( 'Where the short link sends people. mailto:, tel: and sms: links also work.', 'fw' ); ?></p>
 					</td>
 				</tr>
